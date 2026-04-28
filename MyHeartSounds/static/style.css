@@ -1,0 +1,95 @@
+body {
+  padding: 5px;
+  gap:5px;
+  font-family: Arial, sans-serif;
+  background-image: url(./img/img.jpg);
+  /* background: linear-gradient(120deg, #b3e5fc, #e1bee7); */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+}
+
+
+.container {
+  background-color: azure;
+  padding: 30px;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+  width: 520px;
+  max-width: 92vw;
+}
+.title{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.heart{
+  color:red;
+  margin-right: 20px;
+  animation: pulseglow 1.5s  infinite ease-in-out;
+  border-radius: 50%;
+}
+h1 { color: #2e3a87; margin-bottom: 12px; }
+
+button {
+  background-color: #2e3a87;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  margin-top: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+button:hover { opacity: 0.95; }
+
+.result { margin-top: 18px; font-size: 1.2em; }
+
+.waveform { margin-top: 20px; text-align: center; }
+.waveform img {
+  border: 1px solid #888;
+  border-radius: 8px;
+  max-width: 100%;
+  image-rendering: -webkit-optimize-contrast;
+}
+
+.notes {
+  margin-top: 12px;
+  font-size: 0.9em;
+  color: #444;
+}
+
+input[type="file"] {
+  display: block;
+  margin: 0 auto;
+}
+
+.teaminfo{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.9em;
+  color: black;
+  padding-left: 10px;
+  padding-right: 10px;
+  padding-bottom: 10px;
+}
+@keyframes pulseglow {
+   0% {
+    transform: scale(.75);
+    filter: drop-shadow(0 0 10px rgb(255, 0, 0))
+            drop-shadow(0 0 10px rgba(255, 0, 0, 0.6));
+  }
+  50% {
+    transform: scale(1.0);
+    filter: drop-shadow(0 0 20px rgba(255, 0, 0, 1))
+            drop-shadow(0 0 30px rgb(255, 0, 0));
+  }
+  100% {
+    transform: scale(.75);
+    filter: drop-shadow(0 0 10px rgba(255, 0, 0, 0.5))
+            drop-shadow(0 0 10px rgba(255, 0, 0, 0.6));
+  }
+}

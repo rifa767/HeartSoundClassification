@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Heart Sound Analysis</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nosifer&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <h1 class="title"><span class="heart"><img src="https://img.icons8.com/emoji/48/anatomical-heart.png"
+                    alt=""></span>Heart
+            Sound Analysis</h1>
+
+        <form action="/predict" method="post" enctype="multipart/form-data"
+            aria-label="Upload heart sound file for analysis">
+            <label for="fileInput" class="sr-only">Select a heart sound audio file (.wav)</label>
+            <div class="filebutton">
+                <input id="fileInput" type="file" name="file" accept=".wav" required aria-required="true">
+                <button type="submit">Analyze</button>
+            </div>
+        </form>
+
+        {% if result %}
+        <div class="result">
+            <h2>Diagnosis: {{ result }}</h2>
+        </div>
+        {% endif %}
+
+        {% if waveform %}
+        <div class="waveform">
+            <h3>Waveform</h3>
+            <img src="/uploads/{{ waveform }}?v={{ wf_ts }}" alt="Waveform">
+        </div>
+        {% endif %}
+
+        <div class="notes">
+            <p>Upload a .wav file to analyze heart sound condition.<br>
+                <!-- Train your model first with:
+                <code>python train_model.py --data_dir /path/to/data --out_dir artifacts</code> -->
+            </p>
+        </div>
+
+        <div class="team">
+            <h4>Project By</h4>
+            <div class="teaminfo">
+
+                <div>
+                    <p>Mst Farzana Fahmida
+                        <br>
+                        Id:231311066
+                    </p>
+                </div>
+                <div>
+                    <p>Mst Rifa Tamanna
+                        <br>
+                        Id:231311068
+                    </p>
+                </div>
+                <div>
+                    <p>Md.Tauhid Hasan
+                        <br>
+                        Id:231311068
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
